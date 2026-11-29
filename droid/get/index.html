@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Downloading Droid</title>
+<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}a{color:#9aa6ff}</style>
+</head><body>
+<p>Downloading Droid…<br><br>If it doesn't start, <a id="apk" href="https://github.com/AlexanderDetkov/droid/releases/latest/download/droid-arm64.apk">tap here</a>.</p>
+<script>
+var APK = document.getElementById('apk').href;
+var ref = (new URLSearchParams(location.search).get('ref') || 'direct').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 40);
+var done = false;
+function go() { if (!done) { done = true; location.replace(APK); } }
+function count() {
+  try { window.goatcounter.count({ path: 'get-' + ref, title: 'Download via ' + ref, event: true }); } catch (e) {}
+  setTimeout(go, 500);
+}
+setTimeout(go, 3000);
+</script>
+<script data-goatcounter="https://droidapp.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="//gc.zgo.at/count.js" onload="count()"></script>
+</body></html>
